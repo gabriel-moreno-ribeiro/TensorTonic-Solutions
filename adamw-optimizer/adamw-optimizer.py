@@ -7,8 +7,8 @@ def adamw_step(w: list, m: list, v: list, grad: list, lr: float = 0.001, beta1: 
     grad = np.array(grad, dtype=float)
     
     new_m = beta1 * m + (1 - beta1) * grad
-    new_v = beta2 * v + (1 - beta2) * grad ** 2
+    new_v = beta2 * v + (1 - beta2) * (grad ** 2)
     
-    new_w = w - lr * (new_m / (np.sqrt(new_v) + eps) + weight_decay * w)
+    new_w = w - lr * new_m / (np.sqrt(new_v) + eps) - lr * weight_decay * w
     
     return {"new_w": new_w, "new_m": new_m, "new_v": new_v}
